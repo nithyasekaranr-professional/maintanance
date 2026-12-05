@@ -1,3 +1,3 @@
 import { defineConfig } from 'vitest/config'
 import react from '@vitejs/plugin-react'
-export default defineConfig({ plugins: [react()], test: { environment: 'node' }, build: { chunkSizeWarningLimit: 2500 } })
+export default defineConfig({ base: './', plugins: [react()], test: { environment: 'node' }, build: { chunkSizeWarningLimit: 2500 } })
