@@ -1,0 +1,402 @@
+{
+ "ideas": [
+  {
+   "idea": "Manpower contracts - fixed headcount, overtime cap, productivity-linked payment",
+   "type": "Service",
+   "base": 1491098.1,
+   "low": 0.08,
+   "high": 0.15,
+   "why": "Monthly labour bills swing from ~67k to ~276k in 2026. Move to fixed manning plus approved overtime and a job-based rate card. Check that welder support billed to Electrical is really electrical work."
+  },
+  {
+   "idea": "Motor/fan/pump service - end repeat servicing (RCA, replace chronic motors, one rate card)",
+   "type": "Service",
+   "base": 395159.0,
+   "low": 0.15,
+   "high": 0.3,
+   "why": "208 small jobs in 2026. The same pumps, fans and trolleys are serviced 10-20 times. Compare cumulative service cost with a new motor and fix root cause (water, overload, bearings)."
+  },
+  {
+   "idea": "AMC consolidation - one re-tender, remove overlap with ad-hoc AC service lines",
+   "type": "Service",
+   "base": 516469.0,
+   "low": 0.08,
+   "high": 0.15,
+   "why": "AC AMC plus separate service, PCB and installation lines and a separate Panel AC servicing line. Make AMC comprehensive or stop paying twice."
+  },
+  {
+   "idea": "Other AMCs (HVLS, DG, weighbridge) - performance-based AMC, bundle by vendor",
+   "type": "Service",
+   "base": 204864.0,
+   "low": 0.05,
+   "high": 0.12,
+   "why": "HVLS fan AMC is booked as one-time but is recurring; also gear motors were bought as spares. Define what the AMC includes."
+  },
+  {
+   "idea": "Testing / calibration - bundle statutory tests in one yearly contract",
+   "type": "Service",
+   "base": 454493.0,
+   "low": 0.05,
+   "high": 0.1,
+   "why": "Earth pit, LA, relay, oil testing and calibration are mostly statutory. Bundle and negotiate, do not skip."
+  },
+  {
+   "idea": "Other service (VCB/ACB/UPS/battery/TV etc.) and crane rental - planned schedule, fewer call-outs",
+   "type": "Service",
+   "base": 451567.0,
+   "low": 0.05,
+   "high": 0.1,
+   "why": "Plan with shutdowns; share hydra/boom lift hire with mechanical."
+  },
+  {
+   "idea": "Crane/lift rental - shared booking with mechanical",
+   "type": "Service",
+   "base": 41500.0,
+   "low": 0.05,
+   "high": 0.1,
+   "why": "Pool hire days across departments."
+  },
+  {
+   "idea": "Cables, glands, lugs - rate contract, second source (Indian equivalent for non-critical), bulk buy",
+   "type": "Spare",
+   "base": 1076829.02,
+   "low": 0.05,
+   "high": 0.1,
+   "why": "Single large LAPP cable lot dominates. Unit prices for identical items barely vary between vendors, so savings come from alternate make and bulk, not haggling."
+  },
+  {
+   "idea": "VFD/contactor/relay/MCB - OEM/dealer rate contract, repair before replace",
+   "type": "Spare",
+   "base": 546370.92,
+   "low": 0.05,
+   "high": 0.1,
+   "why": "Same VFD type bought three times; check surge/heat causes."
+  },
+  {
+   "idea": "Sensors/instruments - fix repeat failures (cable damage, dust, mounting), repair or calibrate",
+   "type": "Spare",
+   "base": 327884.01,
+   "low": 0.1,
+   "high": 0.2,
+   "why": "Proximity sensors bought in lots of 24 - failures look recurring."
+  },
+  {
+   "idea": "Crane electrics (collectors, remote, brake) - preventive inspection, shoe alignment",
+   "type": "Spare",
+   "base": 544474.0,
+   "low": 0.15,
+   "high": 0.3,
+   "why": "This category is up strongly vs 2025 - classic wear item with a preventive fix."
+  },
+  {
+   "idea": "Lighting - drivers fail repeatedly: surge protection, warranty claims, better spec",
+   "type": "Spare",
+   "base": 232180.0,
+   "low": 0.15,
+   "high": 0.25,
+   "why": "Lighting spend more than doubled; LED driver lots of 45."
+  },
+  {
+   "idea": "Motors/bearings/fans - condition monitoring and reuse of rewound motors",
+   "type": "Spare",
+   "base": 278373.0,
+   "low": 0.05,
+   "high": 0.1,
+   "why": "Already lower than 2025 as motors are serviced instead of replaced."
+  },
+  {
+   "idea": "Boards, HMI/PLC, servo and specials - repair instead of buy, keep one critical spare",
+   "type": "Spare",
+   "base": 807842.47,
+   "low": 0.05,
+   "high": 0.15,
+   "why": "Lots of specialised one-off parts; use PCB-level repair, OEM refurbished and criticality-based stock."
+  },
+  {
+   "idea": "Batteries, AC parts, DG filters, hardware - min-max stock, fewer small POs",
+   "type": "Spare",
+   "base": 157693.02,
+   "low": 0.03,
+   "high": 0.08,
+   "why": "Many lines under INR 2,000; consolidate into monthly POs."
+  },
+  {
+   "idea": "AC parts/gas/heaters",
+   "type": "Spare",
+   "base": 193251.3,
+   "low": 0.03,
+   "high": 0.08,
+   "why": "Part of AC AMC scope check."
+  },
+  {
+   "idea": "DG/oil/filters",
+   "type": "Spare",
+   "base": 137698.78000000003,
+   "low": 0.03,
+   "high": 0.08,
+   "why": "Combine with DG AMC."
+  },
+  {
+   "idea": "Hardware/tools/consumables",
+   "type": "Spare",
+   "base": 169176.5,
+   "low": 0.03,
+   "high": 0.08,
+   "why": "Consolidate buying and standardise."
+  }
+ ],
+ "oneTime": {
+  "base": 1933982.71,
+  "low": 0.1,
+  "high": 0.25,
+  "note": "Overlaps with the category lines above (one-time rows are also in those categories), so it is shown separately and NOT added to the total."
+ },
+ "methods": [
+  {
+   "method": "Root Cause Analysis / RCM (process plants, steel, power)",
+   "what": "Find why parts fail repeatedly and fix the cause, not the symptom",
+   "pattern": "Same pumps, fans and trolley motors serviced 10-20 times; sensors, collectors, LED drivers bought again and again",
+   "first": "Pick the top 10 repeat items and do a 5-Why on each"
+  },
+  {
+   "method": "Condition monitoring: thermography, motor current, vibration (steel, cement)",
+   "what": "Inspect while running to find faults before breakdown",
+   "pattern": "Breakdown-type small spend across panels, motors and crane electrics",
+   "first": "Quarterly thermography of panels and key motors"
+  },
+  {
+   "method": "TPM / autonomous maintenance (automotive)",
+   "what": "Operators do cleaning, tightening and basic checks",
+   "pattern": "Dust and contamination related failures; many small call-outs",
+   "first": "Operator checklist for crane, fans, pumps"
+  },
+  {
+   "method": "Criticality-based spares, ABC/VED, min-max (airlines, utilities)",
+   "what": "Keep stock only for critical, long-lead parts; reorder with min-max",
+   "pattern": "Top 20 spare items are ~47% of spare spend; many small POs",
+   "first": "Classify the top 50 spares and set min-max"
+  },
+  {
+   "method": "Rate contracts and vendor consolidation (FMCG, auto)",
+   "what": "Annual price agreements with few vendors",
+   "pattern": "Cables, glands, sleeves, contactors bought in many small lots",
+   "first": "Rate contract with two vendors for the top categories"
+  },
+  {
+   "method": "Repair and refurbish before replace (rail, mining)",
+   "what": "PCB-level repair, rewinding, OEM refurbished units",
+   "pattern": "Servos, boards, VFDs, radio remotes bought new",
+   "first": "Ask vendors for repair quotes before any purchase above INR 25k"
+  },
+  {
+   "method": "Performance-based / comprehensive AMC (IT, facilities)",
+   "what": "AMC includes parts and has uptime targets",
+   "pattern": "AC AMC plus separate service lines; HVLS AMC plus gear motor purchase",
+   "first": "Re-tender AMCs in one package with clear inclusions"
+  },
+  {
+   "method": "Insourcing high-volume small jobs (manufacturing)",
+   "what": "Train own staff for routine motor and fan servicing",
+   "pattern": "208 small motor service jobs",
+   "first": "Check the cost of 1 technician against the INR 395k yearly motor service spend"
+  },
+  {
+   "method": "Power-quality / surge protection (data centres, plastics)",
+   "what": "Protect electronics from voltage events",
+   "pattern": "Repeat failures of drivers, VFDs and sensors",
+   "first": "Log supply events and add SPDs at panels"
+  },
+  {
+   "method": "Warranty and failure tracking via CMMS (all)",
+   "what": "Track every failure by asset so warranty and repeats are visible",
+   "pattern": "Descriptions are not linked to asset or failure cause",
+   "first": "Add asset ID and failure cause to each PO line"
+  },
+  {
+   "method": "Project vs maintenance budget gate (large plants)",
+   "what": "Separate approval for one-time/project spend",
+   "pattern": "One-time spend rose from INR 0.43M to INR 1.93M (Jan-Oct)",
+   "first": "Move recurring items (AMC, annual tests) out of the one-time bucket"
+  }
+ ],
+ "svcCat": [
+  {
+   "name": "Manpower/labour",
+   "y25": 1797123.3699999999,
+   "y26": 1491098.1
+  },
+  {
+   "name": "Motor/fan/pump service",
+   "y25": 300757.0,
+   "y26": 395159.0
+  },
+  {
+   "name": "AC AMC/service/install",
+   "y25": 396477.0,
+   "y26": 516469.0
+  },
+  {
+   "name": "Other AMC",
+   "y25": 483316.2,
+   "y26": 204864.0
+  },
+  {
+   "name": "Testing/calibration",
+   "y25": 192900.0,
+   "y26": 454493.0
+  },
+  {
+   "name": "Crane/lift rental",
+   "y25": 1960.0,
+   "y26": 41500.0
+  },
+  {
+   "name": "Other service (VCB/ACB/DB/UPS etc.)",
+   "y25": 491344.0,
+   "y26": 451567.0
+  }
+ ],
+ "sprCat": [
+  {
+   "name": "Cables/glands/lugs/sleeves",
+   "y25": 583457.44,
+   "y26": 1076829.02
+  },
+  {
+   "name": "VFD/starters/relays/contactors/MCB",
+   "y25": 533711.7999999999,
+   "y26": 546370.92
+  },
+  {
+   "name": "Sensors/instruments/transmitters",
+   "y25": 622715.5599999999,
+   "y26": 327884.01
+  },
+  {
+   "name": "Crane remote/collectors/brake",
+   "y25": 111569.66,
+   "y26": 544474.0
+  },
+  {
+   "name": "Motors/gearbox/fan/bearing",
+   "y25": 384300.19999999995,
+   "y26": 278373.0
+  },
+  {
+   "name": "Lighting (fittings/drivers)",
+   "y25": 99761.23999999999,
+   "y26": 232180.0
+  },
+  {
+   "name": "Battery/charger/UPS",
+   "y25": 146932.0,
+   "y26": 157693.02
+  },
+  {
+   "name": "AC parts/gas/heaters",
+   "y25": 204428.0,
+   "y26": 193251.3
+  },
+  {
+   "name": "DG/oil/filters",
+   "y25": 239730.75999999998,
+   "y26": 137698.78000000003
+  },
+  {
+   "name": "Hardware/tools/consumables",
+   "y25": 243758.9,
+   "y26": 169176.5
+  },
+  {
+   "name": "Other (boards, HMI/PLC, specials)",
+   "y25": 754356.11,
+   "y26": 807842.47
+  }
+ ],
+ "repeatServicing": [
+  {
+   "equipment": "water pump",
+   "times": 34,
+   "total": 43744.0,
+   "avg": 1286.588235294118
+  },
+  {
+   "equipment": "vbs trolley",
+   "times": 21,
+   "total": 21987.0,
+   "avg": 1047.0
+  },
+  {
+   "equipment": "wall fan",
+   "times": 17,
+   "total": 21037.0,
+   "avg": 1237.470588235294
+  },
+  {
+   "equipment": "wassmer trafo fan",
+   "times": 14,
+   "total": 7481.0,
+   "avg": 534.3571428571429
+  },
+  {
+   "equipment": "canteen blower",
+   "times": 10,
+   "total": 9202.0,
+   "avg": 920.2
+  },
+  {
+   "equipment": "stp blower",
+   "times": 9,
+   "total": 6531.0,
+   "avg": 725.6666666666666
+  },
+  {
+   "equipment": "rt scalper",
+   "times": 9,
+   "total": 28180.0,
+   "avg": 3131.111111111111
+  },
+  {
+   "equipment": "wall fan services",
+   "times": 9,
+   "total": 16356.0,
+   "avg": 1817.333333333333
+  },
+  {
+   "equipment": "rt box dump elevator",
+   "times": 7,
+   "total": 6400.0,
+   "avg": 914.2857142857143
+  },
+  {
+   "equipment": "patternshop wall fan",
+   "times": 6,
+   "total": 4230.0,
+   "avg": 705.0
+  },
+  {
+   "equipment": "vrsg # 7 filter press char",
+   "times": 6,
+   "total": 7521.0,
+   "avg": 1253.5
+  },
+  {
+   "equipment": "3 7kw vrsg 2",
+   "times": 6,
+   "total": 7323.0,
+   "avg": 1220.5
+  }
+ ],
+ "like": {
+  "total25": 7588599.239999998,
+  "total26": 8026923.12,
+  "svc25": 3663877.5699999994,
+  "svc26": 3555150.1,
+  "spr25": 3924721.6699999995,
+  "spr26": 4471773.02,
+  "onetime25": 431959.0,
+  "onetime26": 1933982.71
+ },
+ "annualise": 1.2,
+ "target": 0.4
+}

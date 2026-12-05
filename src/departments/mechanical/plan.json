@@ -1,0 +1,289 @@
+{
+ "ideas": [
+  {
+   "idea": "Manpower contracts - fixed headcount, overtime cap, job-based rate card",
+   "type": "Service",
+   "base": 3754443.21,
+   "low": 0.08,
+   "high": 0.15,
+   "why": "4 contractors (JAYA GANESH ENGINEERING, DAKSINA TECHNO FAB and ENGINEERING, SRI VALLABAI ENGINEERINGS) billed Rs 37.5 L. Monthly labour bills swing from Rs 2.2 L to Rs 5.9 L. Fix the manning, approve overtime in advance and pay one-time improvement work per job."
+  },
+  {
+   "idea": "Machine overhaul (VRSG 12) - planned overhaul with fixed-price scope",
+   "type": "Service",
+   "base": 1183568.0,
+   "low": 0.05,
+   "high": 0.15,
+   "why": "VRSG 12 alone took Rs 22.4 L in spares and services (bearings, gears, spindle, doors, turcite). Freeze the overhaul scope, get 2-3 fixed-price quotes and track running hours after the rebuild."
+  },
+  {
+   "idea": "Bearings - rate contract with authorised distributor, standard sizes, failure analysis",
+   "type": "Spare",
+   "base": 1602881.64,
+   "low": 0.08,
+   "high": 0.15,
+   "why": "108 bearing lines (Rs 16.0 L) from several shops. One rate contract with an authorised SKF/FAG/Timken distributor, fewer sizes, and a bearing-failure check (lubrication, alignment, contamination) before re-ordering."
+  },
+  {
+   "idea": "Lubrication - consolidate oils/greases, oil-condition monitoring, extend change intervals",
+   "type": "Spare",
+   "base": 944546.0,
+   "low": 0.05,
+   "high": 0.12,
+   "why": "Compressor coolant alone is Rs 3.6 L. Test oil and coolant condition instead of changing by calendar, cut the number of grades and buy in bulk."
+  },
+  {
+   "idea": "Filters and dust-collector bags - change on pressure drop, not by calendar",
+   "type": "Spare",
+   "base": 812188.0,
+   "low": 0.08,
+   "high": 0.15,
+   "why": "Rs 8.1 L on filter elements, bags, cages and strainers. Fit differential-pressure gauges and record bag life per dust collector."
+  },
+  {
+   "idea": "AMC consolidation - one scope and penalty clauses per contract",
+   "type": "Service",
+   "base": 961641.0,
+   "low": 0.05,
+   "high": 0.1,
+   "why": "Dust collector and screw compressor AMCs. Pay against uptime/response KPIs and remove items that are also bought as spares."
+  },
+  {
+   "idea": "Cranes - laser alignment, wheel/rail wear tracking, brake-pad life",
+   "type": "Spare",
+   "base": 1458085.6,
+   "low": 0.08,
+   "high": 0.15,
+   "why": "Crane wheels, rails, ropes, brakes and repairs. Misaligned rails wear wheels and shafts early; align once, then track wheel flange wear and rope life."
+  },
+  {
+   "idea": "Conveyor and elevator parts - belt splicing, bucket/bolt standardisation",
+   "type": "Spare",
+   "base": 1155933.01,
+   "low": 0.05,
+   "high": 0.12,
+   "why": "Elevator belts, buckets, Flexco rivets and screens. Standardise belt and bucket sizes across RN/RT/Jargal elevators and keep a vulcanised-splice kit."
+  },
+  {
+   "idea": "Power transmission - coupling/gear standardisation and alignment",
+   "type": "Spare",
+   "base": 945073.0,
+   "low": 0.05,
+   "high": 0.1,
+   "why": "Gears, shafts, couplings and sprockets. Laser shaft alignment and correct lubrication extend gear and coupling life."
+  },
+  {
+   "idea": "Hydraulics and pneumatics - leak management, standard hoses, cylinder repair vs new",
+   "type": "Spare",
+   "base": 1088830.51,
+   "low": 0.08,
+   "high": 0.15,
+   "why": "Hoses, valves, cylinders and fittings plus cylinder servicing. Run a monthly leak walk, keep standard-length hoses and compare repair cost with a new cylinder."
+  },
+  {
+   "idea": "Machining and fabrication - annual rate card per job type",
+   "type": "Service",
+   "base": 672546.0,
+   "low": 0.05,
+   "high": 0.12,
+   "why": "Many small lathe and fabrication jobs from several shops. One rate card (per hour / per kg / per job type) and bundling jobs cuts the price."
+  },
+  {
+   "idea": "Hydra and boom-lift rental - plan lifts together, buy-vs-rent check",
+   "type": "Service",
+   "base": 424200.0,
+   "low": 0.1,
+   "high": 0.25,
+   "why": "Rs 4.2 L on hydra and boom-lift hire. Group shutdown lifts into fewer call-outs and compare monthly boom-lift rent with owning one."
+  },
+  {
+   "idea": "Tools, fasteners and consumables - tool crib and issue control",
+   "type": "Spare",
+   "base": 544241.6,
+   "low": 0.1,
+   "high": 0.2,
+   "why": "Hand tools, cutting wheels, welding rods, bolts and general items bought in small lots. Issue against job cards and keep a min-max stock."
+  },
+  {
+   "idea": "Pipes, valves and steel - buy against drawings, re-use offcuts",
+   "type": "Spare",
+   "base": 686446.96,
+   "low": 0.05,
+   "high": 0.1,
+   "why": "Plates, sections, pipes and valves. Buy to a cutting list and keep a tagged offcut rack."
+  },
+  {
+   "idea": "Painting, coating and WCM work - one annual scope",
+   "type": "Service",
+   "base": 513642.0,
+   "low": 0.1,
+   "high": 0.2,
+   "why": "Painting contract, silo painting, coatings, boards and prints. Put all of it into one planned annual scope with fixed rates."
+  },
+  {
+   "idea": "Machine-tool precision parts - recondition LM rails/screws where possible",
+   "type": "Spare",
+   "base": 583713.95,
+   "low": 0.05,
+   "high": 0.1,
+   "why": "Wassmer LM rails and blocks, VTH lead screws, VRSG 05 racks. Protect guides (wipers, bellows, lubrication) and recondition instead of replacing."
+  },
+  {
+   "idea": "Furnace parts - copper insert reconditioning and life tracking",
+   "type": "Spare",
+   "base": 458800.0,
+   "low": 0.03,
+   "high": 0.08,
+   "why": "Copper inserts and electrode clamps for AZS and Jargal furnaces. Track insert life per campaign and recondition where the supplier allows."
+  },
+  {
+   "idea": "Pumps, seals and gaskets - repair kits, mechanical seals, root cause of repeats",
+   "type": "Spare",
+   "base": 412919.42,
+   "low": 0.08,
+   "high": 0.15,
+   "why": "Kirloskar SP pump impellers/sleeves, high-pressure pump parts, oil seals and O-rings. Find why the same pumps come back (cavitation, dry run, packing) and move to mechanical seals."
+  }
+ ],
+ "oneTime": {
+  "base": 2685778.05,
+  "low": 0.1,
+  "high": 0.25,
+  "note": "One-time order rows are also inside the category lines above, so this is shown separately and NOT added to the total."
+ },
+ "methods": [
+  {
+   "method": "Root Cause Analysis / RCM (steel, cement, glass plants)",
+   "what": "Find why parts fail again and fix the cause, not the symptom",
+   "pattern": "Same bearings, seals, pump parts and crane wheels bought again and again",
+   "first": "Pick the top 10 repeat items and do a 5-Why on each"
+  },
+  {
+   "method": "Vibration and condition monitoring (CMS)",
+   "what": "Measure vibration, temperature and oil to replace parts just before failure",
+   "pattern": "Bearing, gear and spindle spend on VRSG, cranes and elevators",
+   "first": "Monthly vibration route on the top 20 rotating machines"
+  },
+  {
+   "method": "Lubrication excellence (right oil, right amount, right time)",
+   "what": "Most bearing failures start with poor lubrication",
+   "pattern": "High grease/oil and bearing spend together",
+   "first": "Lube chart per machine, colour-coded fittings, auto-lubricators"
+  },
+  {
+   "method": "Precision alignment and balancing",
+   "what": "Laser alignment of shafts, crane rails and fans",
+   "pattern": "Crane wheel/rail wear, coupling and blower repairs",
+   "first": "Align crane rails and the top 10 couplings once a year"
+  },
+  {
+   "method": "Spare-part standardisation and rationalisation",
+   "what": "Fewer sizes and makes, interchangeable parts",
+   "pattern": "Many bearing and seal sizes bought in ones and twos",
+   "first": "Make one list of approved bearing/seal sizes per machine"
+  },
+  {
+   "method": "Rate contracts and vendor consolidation",
+   "what": "Annual price for common items and jobs",
+   "pattern": "Same items from many small shops at different prices",
+   "first": "Rate contracts for bearings, hoses, machining and fabrication"
+  },
+  {
+   "method": "Repair vs replace (life-cycle cost)",
+   "what": "Compare cumulative repair cost with a new unit",
+   "pattern": "Pumps and cylinders serviced several times",
+   "first": "Keep a cost history card for each pump and cylinder"
+  },
+  {
+   "method": "Total Productive Maintenance (TPM) / autonomous maintenance",
+   "what": "Operators clean, inspect and tighten daily",
+   "pattern": "Small breakdowns, leaks and loose fasteners",
+   "first": "CIL (clean-inspect-lubricate) sheets on the top 5 machines"
+  },
+  {
+   "method": "Planned shutdown management",
+   "what": "Group big jobs and lifts into planned shutdowns",
+   "pattern": "Hydra and boom-lift hire spread across many months",
+   "first": "One shutdown calendar with all lifting needs"
+  },
+  {
+   "method": "Inventory control (min-max, VMI)",
+   "what": "Keep the right stock, let the supplier hold the rest",
+   "pattern": "Urgent small orders for consumables and fasteners",
+   "first": "Min-max levels for the top 50 consumables"
+  },
+  {
+   "method": "Contract manpower productivity",
+   "what": "Pay for output, not only for days",
+   "pattern": "Manpower is the biggest single cost",
+   "first": "Job cards with standard hours for routine jobs"
+  }
+ ],
+ "svcCat": [],
+ "sprCat": [],
+ "repeatServicing": [
+  {
+   "equipment": "EOT cranes (general)",
+   "times": 11,
+   "total": 480692.0,
+   "avg": 43699.27
+  },
+  {
+   "equipment": "VRSG 12 vertical machine",
+   "times": 10,
+   "total": 1198068.0,
+   "avg": 119806.8
+  },
+  {
+   "equipment": "Hydraulic cylinders (ladle breaker, stacker, doors)",
+   "times": 5,
+   "total": 121800.0,
+   "avg": 24360.0
+  },
+  {
+   "equipment": "RN / RT elevators",
+   "times": 4,
+   "total": 185000.0,
+   "avg": 46250.0
+  },
+  {
+   "equipment": "Annealing bay fork crane and CT rail",
+   "times": 3,
+   "total": 130280.0,
+   "avg": 43426.67
+  },
+  {
+   "equipment": "Measuring instruments and statutory tests",
+   "times": 3,
+   "total": 9200.0,
+   "avg": 3066.67
+  },
+  {
+   "equipment": "Dust collectors",
+   "times": 2,
+   "total": 86511.0,
+   "avg": 43255.5
+  },
+  {
+   "equipment": "RT silo",
+   "times": 2,
+   "total": 61929.0,
+   "avg": 30964.5
+  },
+  {
+   "equipment": "Spout cleaning platform",
+   "times": 2,
+   "total": 26380.0,
+   "avg": 13190.0
+  },
+  {
+   "equipment": "Pallet trucks and dock leveller",
+   "times": 2,
+   "total": 10870.0,
+   "avg": 5435.0
+  }
+ ],
+ "like": null,
+ "annualise": 1.2,
+ "target": 0.4
+}
