@@ -22,7 +22,7 @@ export default function Analysis({ type }: { type: Type }) {
   const tabs = dept.purposeTab ? [...tabs0, 'Purpose-wise'] : tabs0 // Purpose-wise sits beside the repeat tab
   const [sp] = useSearchParams()
   const [tab, setTab] = useState(() => (tabs.includes(sp.get('tab') ?? '') ? sp.get('tab')! : 'Items')) // e.g. #/electrical/spare?tab=Purpose-wise
-  const [sel, setSel] = useState<Sel>(null)
+  const [sel, setSel] = useState<Sel>(() => (sp.get('item') ? { kind: 'item', key: sp.get('item')! } : null)) // e.g. ?item=<name> opens that item
   const [showAll, setShowAll] = useState(false)
   const [repSort, setRepSort] = useState<'By cost' | 'By purchases'>('By purchases')
   const accent = type === 'Service' ? c.svc : c.spr

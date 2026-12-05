@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react'
 import { useApp } from '../theme'
-import { Chart, Card, fmtTip } from '../components/Chart'
+import { axisStyle, Chart, Card, fmtTip } from '../components/Chart'
 import { Badge, Drawer, Repeat, Spark, Stat, Tip, Verified } from '../components/ui'
 import { donut, hbar, monthLine } from '../lib/charts'
 import { aggregate, avg, groupBy, groups, median, monthly, MONTHS, pct, rateVendor, rs, rsFull, sum, unitMoney, type Row } from '../lib/metrics'
@@ -47,6 +47,8 @@ export const Grid = ({ children }: { children: ReactNode }) => <div className="g
 // ============ ITEM ============
 export function ItemDrawer({ name, ctx, onClose, onVendor }: { name: string | null; ctx: Ctx; onClose: () => void; onVendor: (v: string) => void }) {
   const { c, months } = useApp()
+  // month picked on the vendor-split chart (kept per item, so another item opens on all months)
+  const [pick, setPick] = useState<{ item: string; m: number } | null>(null)
   const rows = ctx.rowsT.filter(r => r.item === name)
   if (!name) return null
   const a = aggregate(rows, 'item')
@@ -64,11 +66,47 @@ export function ItemDrawer({ name, ctx, onClose, onVendor }: { name: string | nu
       </Grid>
       <AboutCard title="About this item" lines={[d.what, d.where]} why={d.why} hint={d.hint} />
       <PeakCard rows={rows} ctx={ctx} />
-      <Card title="Monthly trend"><Chart height={190} name="item-trend" option={monthLine(c, months, monthly(rows, months), ctx.type === 'Service' ? c.svc : c.spr)} /></Card>
-      <Card title="Vendors" sub="Click to open vendor"><Table head={['Vendor', 'Amount', 'Share']} onRow={onVendor} rows={vend.map(v => ({ key: v.name, cells: [v.name, rs(v.amount), pct(v.share, 0)] }))} /></Card>
+      {vend.length > 1
+        ? <VendorMonths name={name} rows={rows} vend={vend.map(v => v.name)} months={months} pm={pick?.item === name ? pick.m : null} onPick={m => setPick(m === null ? null : { item: name, m })} onVendor={onVendor} />
+        : <><Card title="Monthly trend"><Chart height={190} name="item-trend" option={monthLine(c, months, monthly(rows, months), ctx.type === 'Service' ? c.svc : c.spr)} /></Card>
+          <Card title="Vendors" sub="Click to open vendor"><Table head={['Vendor', 'Amount', 'Share']} onRow={onVendor} rows={vend.map(v => ({ key: v.name, cells: [v.name, rs(v.amount), pct(v.share, 0)] }))} /></Card></>}
       <Card title="Machine & purpose"><div className="flex flex-wrap gap-1.5">{miss.map(m => <Badge key={m.name} tone="blue">{m.name}</Badge>)}{purp.map(m => <Badge key={m.name} tone="gray">{m.name}</Badge>)}</div></Card>
     </Drawer>
   )
+}
+
+/** Items with more than one vendor: each month split by vendor. Click a month to see that month's vendors; Reset shows all months again. */
+function VendorMonths({ name, rows, vend, months, pm, onPick, onVendor }: { name: string; rows: Row[]; vend: string[]; months: number[]; pm: number | null; onPick: (m: number | null) => void; onVendor: (v: string) => void }) {
+  const { c } = useApp()
+  const shown = pm ? rows.filter(r => r.month === pm) : rows
+  const shownTotal = sum(shown.map(r => r.amount))
+  const vt = groups(shown, r => r.vendor, 'docs', shownTotal)
+  const col = (v: string) => c.series[vend.indexOf(v) % c.series.length]
+  const option = {
+    grid: { left: 8, right: 10, top: 14, bottom: 4, containLabel: true }, // colours are keyed in the vendor table below
+    tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, formatter: (ps: any[]) => {
+      const tot = sum(ps.map(p => +p.value || 0))
+      const lines = ps.filter(p => +p.value).sort((a, b) => b.value - a.value).map(p => [p.seriesName, `${rs(p.value)} (${pct(tot ? p.value / tot : 0, 0)})`] as [string, string])
+      return fmtTip(lines.length ? [...lines, ['Month total', rs(tot)]] : [['No purchase', '-']], ps[0].axisValue) + (tot ? '<div style="opacity:.6;margin-top:4px">Click to see this month&rsquo;s vendors</div>' : '')
+    } },
+    xAxis: { type: 'category', data: months.map(m => MONTHS[m - 1]), triggerEvent: true, ...axisStyle(c) },
+    yAxis: { type: 'value', ...axisStyle(c), axisLabel: { color: c.sub, fontSize: 10, formatter: (v: number) => rs(v).replace('Rs ', '') } },
+    series: vend.map(v => ({ name: v, type: 'bar', stack: 'v', barWidth: '55%', itemStyle: { color: col(v) },
+      data: months.map(m => ({ value: sum(rows.filter(r => r.vendor === v && r.month === m).map(r => r.amount)), itemStyle: { color: col(v), opacity: pm && pm !== m ? 0.25 : 1 } })) })),
+  }
+  const click = (p: any) => {
+    const i = p.componentType === 'xAxis' ? months.findIndex(m => MONTHS[m - 1] === p.value) : p.dataIndex
+    if (i >= 0 && sum(rows.filter(r => r.month === months[i]).map(r => Math.abs(r.amount)))) onPick(months[i])
+  }
+  return <>
+    <Card title="Monthly trend by vendor" sub={pm ? `Showing ${MONTHS[pm - 1]} only` : `${vend.length} vendors · colours match the vendor table · hover a month for each vendor's share · click a month to filter`}
+      right={pm ? <button className="chip on !px-3" onClick={() => onPick(null)} title="Show all months again">↺ Reset</button> : undefined}>
+      <Chart height={230} name={`${name}-vendors-by-month`} option={option} onClick={click} />
+    </Card>
+    <Card title={pm ? `Vendors in ${MONTHS[pm - 1]}` : 'Vendors (all months)'} sub={pm ? <>{rsFull(shownTotal)} in {MONTHS[pm - 1]} · share of that month · <button className="underline" onClick={() => onPick(null)}>reset to all months</button></> : 'Click to open vendor'}>
+      <Table head={['Vendor', 'Amount', 'Share', 'Lines']} onRow={onVendor} rows={vt.map(v => ({ key: v.name, cells: [<span><i className="inline-block w-2 h-2 rounded-sm mr-1.5" style={{ background: col(v.name) }} />{v.name}</span>, rs(v.amount), pct(v.share, 0), v.lines] }))} />
+    </Card>
+  </>
 }
 
 // ============ VENDOR ============
