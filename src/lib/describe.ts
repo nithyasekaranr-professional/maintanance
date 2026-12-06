@@ -5,6 +5,7 @@ import { groups, groupBy, median, MONTHS, pct, rs, sum, avg, type Row } from './
 const IDEA = (prefix: string) => dept.plan.ideas.find(i => i.idea.startsWith(prefix))
 /** Savings-plan advice (from the department's savings plan) for a category or purpose name. */
 export function savingHint(name: string): { idea: string; why: string; low: number; high: number } | null {
+  if (dept.year !== 2026) return null // the savings plan is built on 2026; the 2025 view stays 2025-only
   const h = dept.hints.find(([k]) => k === name); if (!h) return null
   const i = IDEA(h[1]); return i ? { idea: i.idea, why: i.why, low: i.low, high: i.high } : null
 }

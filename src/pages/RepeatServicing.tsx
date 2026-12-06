@@ -9,7 +9,7 @@ import { dept } from '../departments'
 
 const nice = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 
-/** Equipment serviced again and again (Jan-Oct 2026). Electrical: from the 2025 vs 2026 workbook. Mechanical: counted from the data. */
+/** Equipment serviced again and again. Electrical 2026: from the 2025 vs 2026 workbook. Mechanical and Electrical 2025: counted from the data. */
 export default function RepeatServicing() {
   const { c } = useApp()
   const [sort, setSort] = useState<'By cost' | 'By purchases'>('By purchases')
@@ -30,12 +30,12 @@ export default function RepeatServicing() {
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         <Kpi label={`${nice(top.equipment)} services`} value={top.times} fmt={n => Math.round(n).toString()} color={c.spr} sub={`${rsFull(top.total)} · ${rsFull(top.avg)} each`} />
         <Kpi label="Repeat services listed" value={totalTimes} fmt={n => Math.round(n).toString()} color={c.svc} delay={80} sub={`${list.length} equipment groups`} />
-        <Kpi label="Cost of these services" value={totalCost} fmt={rs} color={c.svc} delay={160} sub="Jan - Oct 2026" />
+        <Kpi label="Cost of these services" value={totalCost} fmt={rs} color={c.svc} delay={160} sub={dept.period} />
         <Kpi label="Biggest cost per visit" value={dear.avg} fmt={rsFull} color={c.series[2]} delay={240} sub={nice(dear.equipment)} />
       </div>
       <div className="flex justify-end"><Tabs tabs={['By cost', 'By purchases'] as ('By cost' | 'By purchases')[]} value={sort} onChange={setSort} /></div>
       <div className="grid lg:grid-cols-5 gap-4">
-        <Card className="lg:col-span-3" title={`${cfg.title} - ${byCost ? 'by cost' : 'by times serviced'}`} sub={`Bars = ${byCost ? 'total service cost' : 'times serviced'} in Jan-Oct 2026 · orange = most repeated (${nice(top.equipment)})`}>
+        <Card className="lg:col-span-3" title={`${cfg.title} - ${byCost ? 'by cost' : 'by times serviced'}`} sub={`Bars = ${byCost ? 'total service cost' : 'times serviced'} in ${dept.period} · orange = most repeated (${nice(top.equipment)})`}>
           <Chart height={b.height} name="repeat-servicing" option={b.option} /></Card>
         <Card className="lg:col-span-2" title="💡 What it tells us">
           <ul className="space-y-2 text-[13px] leading-snug list-disc ml-4">

@@ -100,7 +100,7 @@ export interface Rating { score: number; label: 'Recommended' | 'Keep watching' 
  * Lag: median billing/posting lag, 15 days or less = 1, 90 days or more = 0 (linear).
  * Weights 40 / 20 / 20 / 20 (price weight is shared out when there is nothing to compare). Recommended >= 70, Keep watching >= 45.
  */
-export function rateVendor(vendor: string, all: Row[], nMonths: number): Rating {
+export function rateVendor(vendor: string, all: Row[], nMonths: number, useLag = true): Rating {
   const mine = all.filter(r => r.vendor === vendor)
   const byItem = groupBy(all.filter(r => r.realQty > 0), r => r.item)
   let comparable = 0, good = 0
@@ -115,7 +115,7 @@ export function rateVendor(vendor: string, all: Row[], nMonths: number): Rating 
   const qty = mine.length ? mine.filter(r => r.realQty > 0).length / mine.length : 0
   const lagMed = median(mine.map(r => r.lagDays))
   const lag = Math.min(1, Math.max(0, (90 - lagMed) / 75))
-  const wP = price === null ? 0 : 0.4
-  const score = 100 * ((price ?? 0) * wP + months * 0.2 + qty * 0.2 + lag * 0.2) / (wP + 0.6)
+  const wP = price === null ? 0 : 0.4, wL = useLag ? 0.2 : 0 // no posting dates (2025 data): lag is left out
+  const score = 100 * ((price ?? 0) * wP + months * 0.2 + qty * 0.2 + lag * wL) / (wP + 0.4 + wL)
   return { score, label: score >= 70 ? 'Recommended' : score >= 45 ? 'Keep watching' : 'Review', parts: { price, months, qty, lag } }
 }

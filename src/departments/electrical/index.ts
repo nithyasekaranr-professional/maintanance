@@ -37,6 +37,8 @@ export const electrical: DeptConfig = {
     ['Plant-wide contracts and civil', /Plant-wide manpower|Civil works|Canteen/],
   ],
   purposeTab: true,
+  year: 2026,
+  base: '/electrical',
   rows: raw as Row[],
   plan: planJson as unknown as Plan,
 }

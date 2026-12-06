@@ -109,7 +109,7 @@ export default function Summary() {
     legend: { data: ['Service', 'Spare'], top: 0, right: 56 },
     tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, formatter: (ps: any[]) => {
       const i = ps[0].dataIndex, t = mSvc[i] + mSpr[i]
-      return fmtTip([['Service', rs(mSvc[i])], ['Spare', rs(mSpr[i])], ['Month total', rs(t)], ['Share of ' + label + ' total', pct(total ? t / total : 0)]], MONTHS[months[i] - 1] + ' 2026') } },
+      return fmtTip([['Service', rs(mSvc[i])], ['Spare', rs(mSpr[i])], ['Month total', rs(t)], ['Share of ' + label + ' total', pct(total ? t / total : 0)]], MONTHS[months[i] - 1] + ' ' + dept.year) } },
     xAxis: { type: 'category', data: months.map(m => MONTHS[m - 1]), ...axisStyle(c) },
     yAxis: { type: 'value', ...axisStyle(c), axisLabel: { color: c.sub, fontSize: 10, formatter: (v: number) => rs(v).replace('Rs ', '') } },
     series: [

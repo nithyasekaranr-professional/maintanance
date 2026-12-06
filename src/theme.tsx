@@ -29,7 +29,7 @@ export const useApp = () => useContext(C)
 
 export function AppProvider({ children }: { children: ReactNode }) {
   const [mode, setMode] = useState<Mode>(() => (localStorage.getItem('mci-theme') as Mode) || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'))
-  const [[from, to], setR] = useState<[number, number]>([1, 10])
+  const [[from, to], setR] = useState<[number, number]>(() => [dept.months[0], dept.months[dept.months.length - 1]])
   useEffect(() => { document.documentElement.dataset.theme = mode; localStorage.setItem('mci-theme', mode) }, [mode])
   const value = useMemo<Ctx>(() => {
     const months = dept.months.filter(m => m >= from && m <= to)

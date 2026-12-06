@@ -43,7 +43,7 @@ export function Tip({ children }: { children: ReactNode }) {
   return (
     <span className="relative group inline-flex align-middle ml-1">
       <span tabIndex={0} className="w-4 h-4 rounded-full border text-[10px] font-bold grid place-items-center cursor-help sub" style={{ borderColor: 'var(--line)' }}>?</span>
-      <span className="pointer-events-none absolute left-1/2 -translate-x-1/2 top-6 w-64 z-50 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition card p-3 text-xs font-normal normal-case tracking-normal" style={{ color: 'var(--text)' }}>{children}</span>
+      <span className="pointer-events-none !absolute left-1/2 -translate-x-1/2 top-6 w-64 z-50 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition card p-3 text-xs font-normal normal-case tracking-normal" style={{ color: 'var(--text)' }}>{children}</span>
     </span>
   )
 }

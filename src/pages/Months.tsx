@@ -27,7 +27,7 @@ function MonthSection({ type, month }: { type: Type; month: number }) {
   const diff = avgO ? (total - avgO) / avgO : 0
   const why = whyMonth(rowsType, month, months)
   const gen = new Set(dept.generalMissions)
-  const ctx: Ctx = { type, rowsT: rowsM, total, monthLabel: `${MONTHS[month - 1]} 2026` }
+  const ctx: Ctx = { type, rowsT: rowsM, total, monthLabel: `${MONTHS[month - 1]} ${dept.year}` }
   const open = (kind: NonNullable<Sel>['kind']) => (key: string) => setSel({ kind, key })
   const docs = new Set(rowsM.filter(r => r.isPurchase === 1).map(r => r.doc)).size
   const ret = returnInfo(rowsM)
@@ -47,7 +47,7 @@ function MonthSection({ type, month }: { type: Type; month: number }) {
     <section className="space-y-4">
       <div className="flex items-center gap-3 flex-wrap">
         <span className="w-3 h-8 rounded-full" style={{ background: accent }} />
-        <h2 className="font-extrabold text-xl">{type} - {MONTHS[month - 1]} 2026</h2>
+        <h2 className="font-extrabold text-xl">{type} - {MONTHS[month - 1]} {dept.year}</h2>
         {why.peak && <Badge tone="orange">★ Highest {type.toLowerCase()} month</Badge>}
         <Badge tone="gray">rank {rank} of {months.length}</Badge>
       </div>

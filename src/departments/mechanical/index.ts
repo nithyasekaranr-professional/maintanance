@@ -51,6 +51,8 @@ export const mechanical: DeptConfig = {
     ['Plant-wide contracts and support', /Plant-wide|Shutdown and lifting|WCM|Measuring instruments/],
   ],
   purposeTab: false,
+  year: 2026,
+  base: '/mechanical',
   rows: raw as Row[],
   plan: planJson as unknown as Plan,
 }

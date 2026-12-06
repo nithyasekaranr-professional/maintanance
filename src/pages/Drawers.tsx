@@ -115,7 +115,7 @@ export function VendorDrawer({ name, ctx, onClose, onItem }: { name: string | nu
   if (!name) return null
   const rows = ctx.rowsT.filter(r => r.vendor === name)
   const a = aggregate(rows, 'docs')
-  const rating = rateVendor(name, ctx.rowsT, nMonths)
+  const rating = rateVendor(name, ctx.rowsT, nMonths, !dept.noDates)
   const tone = rating.label === 'Recommended' ? 'green' : rating.label === 'Keep watching' ? 'amber' : 'red'
   const lags = rows.map(r => r.lagDays)
   const purp = groups(rows, r => r.purpose, 'docs')
@@ -129,12 +129,12 @@ export function VendorDrawer({ name, ctx, onClose, onItem }: { name: string | nu
         <Stat label="Total amount" value={rs(a.amount)} sub={`${pct(ctx.total ? a.amount / ctx.total : 0)} of ${ctx.type.toLowerCase()}`} />
         <Stat label="Services / purchases" value={a.docs} sub={`${a.lines} lines`} />
         <Stat label="Items done" value={items.length} />
-        <Stat label="Billing lag avg" value={`${avg(lags).toFixed(0)} d`} sub="document → posting" /><Stat label="Billing lag median" value={`${median(lags).toFixed(0)} d`} />
+        {!dept.noDates && <><Stat label="Billing lag avg" value={`${avg(lags).toFixed(0)} d`} sub="document → posting" /><Stat label="Billing lag median" value={`${median(lags).toFixed(0)} d`} /></>}
         <Stat label="Months active" value={`${new Set(rows.map(r => r.month)).size} / ${nMonths}`} />
       </Grid>
       <div className="card p-3 text-xs">
         <b>Indicative vendor rating: {rating.label}</b> ({rating.score.toFixed(0)}/100)
-        <Tip><b>How it is worked out</b><br />• Price: unit cost vs the median unit cost of the same item across vendors ({rating.parts.price === null ? 'nothing to compare' : pct(rating.parts.price, 0) + ' at or below 110% of median'})<br />• Months active out of {nMonths}: {pct(rating.parts.months, 0)}<br />• Lines with a real quantity: {pct(rating.parts.qty, 0)}<br />• Average billing lag (≤15 d best, ≥90 d worst): {pct(rating.parts.lag, 0)}<br />Weights 40/20/20/20. Recommended ≥70, Keep watching ≥45.</Tip>
+        <Tip><b>How it is worked out</b><br />• Price: unit cost vs the median unit cost of the same item across vendors ({rating.parts.price === null ? 'nothing to compare' : pct(rating.parts.price, 0) + ' at or below 110% of median'})<br />• Months active out of {nMonths}: {pct(rating.parts.months, 0)}<br />• Lines with a real quantity: {pct(rating.parts.qty, 0)}{!dept.noDates && <><br />• Average billing lag (≤15 d best, ≥90 d worst): {pct(rating.parts.lag, 0)}</>}<br />Weights 40/20/20{dept.noDates ? ' (no dates in this file, so no billing lag)' : '/20'}. Recommended ≥70, Keep watching ≥45.</Tip>
         <div className="sub mt-1">Indicative only - the data has no delivery-time or quality ratings.</div>
       </div>
       <AboutCard title="About this vendor" lines={describeGroup(rows, 'vendor', months)} />
@@ -230,12 +230,12 @@ export function RepeatDrawer({ name, ctx, onClose }: { name: string | null; ctx:
       <Card title="Vendor split" sub={top ? `Mostly bought from ${top.name} (${top.value} of ${a.purchases} purchases)` : ''}>
         <Chart height={210} name="repeat-vendors" option={{ ...donut(c, byV.map(v => ({ name: v.name, value: v.value })), { top: String(a.purchases), bottom: 'purchases' }, n => `${n} purchases`), legend: { show: false } }} />
         <div className="flex flex-wrap gap-x-3 gap-y-1 text-[11px] sub justify-center">{byV.map((v, i) => <span key={v.name}><i className="inline-block w-2 h-2 rounded-sm mr-1" style={{ background: c.series[i % 8] }} />{v.name} ({v.value})</span>)}</div></Card>
-      <Card title="Unit-cost trend" sub="Cost per piece at each purchase">
+      {trend.length > 0 && <Card title="Unit-cost trend" sub="Cost per piece at each purchase">
         <Chart height={200} name="repeat-unit-cost" option={{
           grid: { left: 8, right: 16, top: 16, bottom: 4, containLabel: true }, tooltip: { trigger: 'axis', valueFormatter: (v: number) => unitMoney(v) },
           xAxis: { type: 'category', data: trend.map(d => d.date.slice(5)), axisLabel: { color: c.sub, fontSize: 10 }, axisLine: { lineStyle: { color: c.grid } } },
           yAxis: { type: 'value', scale: true, axisLabel: { color: c.sub, fontSize: 10 }, splitLine: { lineStyle: { color: c.grid, type: 'dashed' } } },
-          series: [{ type: 'line', data: trend.map(d => d.unit), symbol: 'circle', symbolSize: 9, lineStyle: { width: 3, color: c.spr }, itemStyle: { color: c.spr, borderColor: c.surface, borderWidth: 2 }, label: { show: true, position: 'top', color: c.sub, fontSize: 10, formatter: (p: any) => Math.round(p.value) } }] }} /></Card>
+          series: [{ type: 'line', data: trend.map(d => d.unit), symbol: 'circle', symbolSize: 9, lineStyle: { width: 3, color: c.spr }, itemStyle: { color: c.spr, borderColor: c.surface, borderWidth: 2 }, label: { show: true, position: 'top', color: c.sub, fontSize: 10, formatter: (p: any) => Math.round(p.value) } }] }} /></Card>}
       <Card title="Recent purchases">
         <ol className="relative ml-2 border-l-2 space-y-4 py-1" style={{ borderColor: 'var(--line)' }}>
           {docs.map(d => (
