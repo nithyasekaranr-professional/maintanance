@@ -7,9 +7,21 @@ export const axisStyle = (c: ReturnType<typeof useApp>['c']) => ({
   axisLabel: { color: c.sub, fontSize: 11 }, splitLine: { lineStyle: { color: c.grid, type: 'dashed' as const, opacity: 0.7 } },
 })
 
-export function Chart({ option, height = 300, onClick, name = 'chart' }: { option: any; height?: number; onClick?: (p: any) => void; name?: string }) {
+/**
+ * onAxisClick: click anywhere in a category column (not only on a bar or point) and get that column's index.
+ * Used for month charts with several thin bars or lines, where hitting the mark itself is fiddly.
+ */
+export function Chart({ option, height = 300, onClick, onAxisClick, name = 'chart' }: { option: any; height?: number; onClick?: (p: any) => void; onAxisClick?: (index: number) => void; name?: string }) {
   const { c } = useApp()
   const ref = useRef<ReactECharts>(null)
+  const axisCb = useRef(onAxisClick)
+  axisCb.current = onAxisClick
+  const ready = (inst: any) => inst.getZr().on('click', (e: any) => {
+    const pt = [e.offsetX, e.offsetY]
+    if (!axisCb.current || !inst.containPixel('grid', pt)) return
+    const [i] = inst.convertFromPixel({ gridIndex: 0 }, pt)
+    if (Number.isFinite(i)) axisCb.current(Math.round(i))
+  })
   const base = {
     textStyle: { fontFamily: 'Inter, system-ui, sans-serif', color: c.sub },
     animationDuration: 800, animationEasing: 'cubicOut', animationDurationUpdate: 400,
@@ -32,7 +44,7 @@ export function Chart({ option, height = 300, onClick, name = 'chart' }: { optio
       <button onClick={download} title="Download chart as PNG" aria-label="Download chart as PNG"
         className="absolute right-0 top-0 z-10 opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity chip !px-2 !py-1 !text-[11px]">⬇ PNG</button>
       <ReactECharts ref={ref} option={base} notMerge style={{ height, width: '100%' }}
-        onEvents={onClick ? { click: onClick } : undefined} opts={{ renderer: 'canvas' }} />
+        onEvents={onClick ? { click: onClick } : undefined} onChartReady={onAxisClick ? ready : undefined} opts={{ renderer: 'canvas' }} />
     </div>
   )
 }

@@ -12,6 +12,8 @@ import Machines from './pages/Machines'
 import Savings from './pages/Savings'
 import Compare from './pages/Compare'
 import { setShow2025, useShow2025 } from './lib/compare'
+import MotorRoute from './motor/MotorApp'
+import { setShowPrev } from './motor/prev'
 import './index.css'
 
 /**
@@ -48,6 +50,9 @@ function DeptRoute({ year }: { year?: number }) {
 // a shared link can switch the 2025 option: ...?y25=1 (on) or ?y25=0 (off)
 const y25 = /[?&]y25=(\w+)/.exec(location.hash)?.[1]
 if (y25) setShow2025(y25 === '1' || y25 === 'on')
+// ...and the Motor service 2024 & 2025 option: ?prev=1 / ?prev=0
+const motorPrev = /[?&]prev=(\w+)/.exec(location.hash)?.[1]
+if (motorPrev) setShowPrev(motorPrev === '1' || motorPrev === 'on')
 
 createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
@@ -56,6 +61,10 @@ createRoot(document.getElementById('root')!).render(
         <Route index element={<Landing />} />
         {/* old Electrical-only links keep working */}
         {['service', 'spare', 'machines', 'months', 'savings'].map(p => <Route key={p} path={p} element={<Navigate to={`/electrical/${p}`} replace />} />)}
+        {/* Motor service register: its own pages and data, nothing shared with the departments */}
+        <Route path="motor/2025/*" element={<MotorRoute year={2025} />} />
+        <Route path="motor/2024/*" element={<MotorRoute year={2024} />} />
+        <Route path="motor/*" element={<MotorRoute />} />
         <Route path=":dept/2025/*" element={<DeptRoute year={2025} />} />
         <Route path=":dept/*" element={<DeptRoute />} />
       </Routes>
