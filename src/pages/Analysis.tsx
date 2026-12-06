@@ -9,6 +9,7 @@ import { dept } from '../departments'
 import { describeItem } from '../lib/describe'
 import RepeatServicing from './RepeatServicing'
 import PurposeWise from './PurposeWise'
+import Manpower from './Manpower'
 import { CategoryDrawer, ItemDrawer, MachineDrawer, RepeatDrawer, VendorDrawer, type Ctx } from './Drawers'
 
 type Type = 'Service' | 'Spare'
@@ -43,8 +44,9 @@ export default function Analysis({ type }: { type: Type }) {
     if (tab === 'Vendors') {
       const g = groups(rowsT, r => r.vendor, 'docs', total)
       const b = hbar(c, lim(g, 15).map(v => ({ name: v.name, value: v.amount, share: v.share, tip: fmtTip([['Amount', rs(v.amount)], ['Share', pct(v.share)], ['Lines', String(v.lines)], ['Weighted unit cost', v.unitCost === null ? 'n/a' : 'Rs ' + v.unitCost.toFixed(0)]], v.name) })), rs, accent)
-      return <Card title={`${type} vendors`} sub={`${g.length} vendors · top ${showAll ? 'all' : 15} by amount · click a bar for the vendor profile`} right={<Toggle on={showAll} onChange={setShowAll} label={showAll ? 'Show top 15' : `Show all ${g.length}`} />}>
+      return <><Card title={`${type} vendors`} sub={`${g.length} vendors · top ${showAll ? 'all' : 15} by amount · click a bar for the vendor profile`} right={<Toggle on={showAll} onChange={setShowAll} label={showAll ? 'Show top 15' : `Show all ${g.length}`} />}>
         <Chart height={b.height} name={`${type}-vendors`} option={b.option} onClick={p => open('vendor')(p.name)} /></Card>
+        {type === 'Service' && <Manpower rowsT={rowsT} />}</>
     }
     if (tab === 'Machines') {
       const g = groups(rowsT, r => r.mission, 'docs', total)
