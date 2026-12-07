@@ -24,6 +24,8 @@ export interface DeptConfig {
   generalMissions: string[]
   repeatExample: string
   planSource: string
+  /** Savings page: show the Jan-Oct 2025 comparison only while the "2025 data" option is on */
+  likeNeedsOption?: boolean
   repeatServicing: { title: string; source: string; hintPurpose: string; advice: string }
   /** category / purpose name -> start of the savings idea that applies to it */
   hints: [string, string][]

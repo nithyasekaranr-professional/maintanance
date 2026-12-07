@@ -1,6 +1,6 @@
 import React from 'react'
 import { createRoot } from 'react-dom/client'
-import { HashRouter, Navigate, Route, Routes, useParams } from 'react-router-dom'
+import { HashRouter, Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom'
 import { AppProvider } from './theme'
 import { Layout } from './components/Layout'
 import { DEPTS, setDept, type DeptKey } from './departments'
@@ -47,6 +47,12 @@ function DeptRoute({ year }: { year?: number }) {
   )
 }
 
+/** #/motor/... (the first Motor service links) -> #/electrical/motor/..., keeping the page and the query. */
+function OldMotorLink() {
+  const loc = useLocation()
+  return <Navigate to={`/electrical${loc.pathname}${loc.search}`} replace />
+}
+
 // a shared link can switch the 2025 option: ...?y25=1 (on) or ?y25=0 (off)
 const y25 = /[?&]y25=(\w+)/.exec(location.hash)?.[1]
 if (y25) setShow2025(y25 === '1' || y25 === 'on')
@@ -61,10 +67,12 @@ createRoot(document.getElementById('root')!).render(
         <Route index element={<Landing />} />
         {/* old Electrical-only links keep working */}
         {['service', 'spare', 'machines', 'months', 'savings'].map(p => <Route key={p} path={p} element={<Navigate to={`/electrical/${p}`} replace />} />)}
-        {/* Motor service register: its own pages and data, nothing shared with the departments */}
-        <Route path="motor/2025/*" element={<MotorRoute year={2025} />} />
-        <Route path="motor/2024/*" element={<MotorRoute year={2024} />} />
-        <Route path="motor/*" element={<MotorRoute />} />
+        {/* Motor service register: part of Electrical, with its own pages and data (nothing shared with the cost rows) */}
+        <Route path="electrical/motor/2025/*" element={<MotorRoute year={2025} />} />
+        <Route path="electrical/motor/2024/*" element={<MotorRoute year={2024} />} />
+        <Route path="electrical/motor/*" element={<MotorRoute />} />
+        {/* old Motor service links (#/motor/...) keep working */}
+        <Route path="motor/*" element={<OldMotorLink />} />
         <Route path=":dept/2025/*" element={<DeptRoute year={2025} />} />
         <Route path=":dept/*" element={<DeptRoute />} />
       </Routes>

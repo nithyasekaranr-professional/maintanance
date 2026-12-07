@@ -2,9 +2,6 @@ import { useEffect, useMemo, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { DEPTS, type DeptKey } from '../departments'
 import { MONTHS, rs, sum } from '../lib/metrics'
-import { jobsOf, monthsOf, summarise, CURRENT } from '../motor/model'
-
-type Go = DeptKey | 'motor'
 
 /** SVG path of a gear: `teeth` teeth between radius r1 (root) and r2 (tip), centred at 0,0. */
 function gearPath(teeth: number, r1: number, r2: number) {
@@ -53,17 +50,7 @@ function Screw({ style }: { style: React.CSSProperties }) {
 }
 
 /** Full-screen intro played after a department is picked. */
-function Intro({ k }: { k: Go }) {
-  if (k === 'motor') return (
-    <div className="mi-intro mi-motor" role="status" aria-label="Opening Motor service">
-      <div className="mo-coil" />
-      <Gear teeth={6} r={60} hole={0.22} className="mo-rotor" fill="#26c6b0" />
-      <div className="mi-center">
-        <div className="mi-title mo-title">MOTOR SERVICE</div>
-        <div className="mi-subtitle">spinning up the register…</div>
-      </div>
-    </div>
-  )
+function Intro({ k }: { k: DeptKey }) {
   if (k === 'electrical') return (
     <div className="mi-intro mi-elec" role="status" aria-label="Opening Electrical">
       <div className="mi-flash" />
@@ -103,7 +90,7 @@ export default function Landing() {
   const nav = useNavigate()
   const [sp] = useSearchParams()
   const pre = sp.get('open') // #/?open=mechanical plays the intro straight away (shareable link)
-  const [go, setGo] = useState<Go | null>(pre && (pre in DEPTS || pre === 'motor') ? (pre as Go) : null)
+  const [go, setGo] = useState<DeptKey | null>(pre && pre in DEPTS ? (pre as DeptKey) : null)
   useEffect(() => { document.documentElement.dataset.theme = 'dark'; document.title = 'Maintenance Cost Insights - 2026' }, [])
   useEffect(() => {
     if (!go) return
@@ -119,10 +106,6 @@ export default function Landing() {
     const monthRange = d.months.length ? `${MONTHS[d.months[0] - 1]} - ${MONTHS[d.months[d.months.length - 1] - 1]}` : ''
     return { k, d, total, rows: rows.length, svcShare: total ? svc / total : 0, sprShare: total ? spr / total : 0, monthRange }
   }), [])
-  const motor = useMemo(() => {
-    const S = summarise(jobsOf(CURRENT)), ms = monthsOf(CURRENT)
-    return { S, range: `${MONTHS[ms[0] - 1]} - ${MONTHS[ms[ms.length - 1] - 1]}` }
-  }, [])
 
   return (
     <div className="mi-landing min-h-screen text-white relative overflow-hidden">
@@ -131,7 +114,7 @@ export default function Landing() {
         <p className="text-xs font-bold tracking-[.3em] text-white/50 text-center">JAN - OCT 2026</p>
         <h1 className="text-center font-black text-4xl sm:text-5xl mt-2 leading-tight">Maintenance Cost</h1>
         <h2 className="text-center font-bold text-xl sm:text-2xl mt-2 text-white/85">Choose a department</h2>
-        <p className="text-center text-white/60 mt-2 text-sm sm:text-base">Same analysis for both: summary, service, spare, month-wise drill-down and savings plan. Motor service has its own analysis below.</p>
+        <p className="text-center text-white/60 mt-2 text-sm sm:text-base">Same analysis for both: summary, service, spare, month-wise drill-down and savings plan. Motor service is inside Electrical.</p>
         <div className="grid md:grid-cols-2 gap-5 sm:gap-7 mt-10">
           {stats.map(({ k, d, total, rows, svcShare, sprShare, monthRange }, i) => (
             <button key={k} onClick={() => setGo(k)} disabled={!!go} className={`mi-card ${k === 'electrical' ? 'mi-card-elec' : 'mi-card-mech'} fade-up text-left`} style={{ animationDelay: `${150 + i * 150}ms` }}>
@@ -149,27 +132,11 @@ export default function Landing() {
                   <div className="mi-pill"><b>{Math.round(svcShare * 100)}%</b><span>service</span></div>
                   <div className="mi-pill"><b>{Math.round(sprShare * 100)}%</b><span>spare</span></div>
                 </div>
+                {k === 'electrical' && <div className="text-xs opacity-75 mt-3">⟳ includes the Motor service analysis</div>}
                 <div className="mi-open mt-6">Open {d.name} insights <span>→</span></div>
               </div>
             </button>
           ))}
-          <button onClick={() => setGo('motor')} disabled={!!go} className="mi-card mi-card-motor fade-up text-left md:col-span-2 !min-h-0" style={{ animationDelay: '450ms' }}>
-            <div className="mi-card-art" aria-hidden><Gear teeth={6} r={50} hole={0.22} className="mi-card-g1" fill="#26c6b0" /></div>
-            <div className="relative grid md:grid-cols-[1fr_auto] gap-5 items-end">
-              <div>
-                <div className="text-xs font-bold tracking-[.25em] opacity-70">⟳ ANALYSIS · MOTOR SERVICE REGISTER</div>
-                <div className="font-black text-3xl sm:text-4xl mt-1">Motor service</div>
-                <div className="font-extrabold text-2xl sm:text-3xl mt-4 tabular-nums">{rs(motor.S.cost)}</div>
-                <div className="text-sm opacity-70">motor rewinding and repair · {motor.range} {CURRENT} · {motor.S.n} motors sent out</div>
-                <div className="grid grid-cols-3 gap-2 mt-5 text-xs max-w-[460px]">
-                  <div className="mi-pill"><b>{Math.round(motor.S.n ? (motor.S.bearing + motor.S.both) / motor.S.n * 100 : 0)}%</b><span>bearing faults</span></div>
-                  <div className="mi-pill"><b>{motor.S.leadMedian === null ? 'n/a' : `${Math.round(motor.S.leadMedian)} days`}</b><span>turnaround</span></div>
-                  <div className="mi-pill"><b>{motor.S.quick}</b><span>quick returns</span></div>
-                </div>
-              </div>
-              <div className="mi-open">Open motor service analysis <span>→</span></div>
-            </div>
-          </button>
         </div>
         <p className="text-center text-white/40 text-xs mt-10">Tip: you can switch department any time from the header.</p>
       </div>

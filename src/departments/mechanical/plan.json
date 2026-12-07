@@ -219,8 +219,110 @@
    "first": "Job cards with standard hours for routine jobs"
   }
  ],
- "svcCat": [],
- "sprCat": [],
+ "svcCat": [
+  {
+   "name": "Manpower/labour",
+   "y25": 3645420.2,
+   "y26": 3754443.21
+  },
+  {
+   "name": "Machine overhaul",
+   "y25": 40462.0,
+   "y26": 1183568.0
+  },
+  {
+   "name": "AMC",
+   "y25": 1161626.0,
+   "y26": 961641.0
+  },
+  {
+   "name": "Fabrication and repair",
+   "y25": 494533.0,
+   "y26": 181376.0
+  },
+  {
+   "name": "Machining",
+   "y25": 326410.0,
+   "y26": 491170.0
+  },
+  {
+   "name": "Inspection and monitoring",
+   "y25": 323705.0,
+   "y26": 441370.0
+  },
+  {
+   "name": "Crane/lift rental",
+   "y25": 248975.0,
+   "y26": 424200.0
+  },
+  {
+   "name": "Crane repair",
+   "y25": 48500.0,
+   "y26": 328572.0
+  },
+  {
+   "name": "Painting and coating",
+   "y25": 234523.0,
+   "y26": 276122.0
+  },
+  {
+   "name": "WCM and workplace",
+   "y25": 0.0,
+   "y26": 237520.0
+  }
+ ],
+ "sprCat": [
+  {
+   "name": "Bearings and Housings",
+   "y25": 437326.0,
+   "y26": 1602881.64
+  },
+  {
+   "name": "Conveyor, Elevator and Screen Parts",
+   "y25": 1186409.02,
+   "y26": 1071833.01
+  },
+  {
+   "name": "Crane Parts",
+   "y25": 598005.26,
+   "y26": 1129513.6
+  },
+  {
+   "name": "Power Transmission",
+   "y25": 563394.0,
+   "y26": 945073.0
+  },
+  {
+   "name": "Lubricants and Lube Systems",
+   "y25": 476062.9,
+   "y26": 944546.0
+  },
+  {
+   "name": "Steel and Fabrication Material",
+   "y25": 905567.0,
+   "y26": 267540.0
+  },
+  {
+   "name": "Filters and Filtration",
+   "y25": 476677.45,
+   "y26": 812188.0
+  },
+  {
+   "name": "Machine-tool Parts",
+   "y25": 239442.0,
+   "y26": 583713.95
+  },
+  {
+   "name": "Hydraulics",
+   "y25": 59563.4,
+   "y26": 526857.65
+  },
+  {
+   "name": "Pipes, Valves and Fittings",
+   "y25": 506778.32,
+   "y26": 418906.96
+  }
+ ],
  "repeatServicing": [
   {
    "equipment": "EOT cranes (general)",
@@ -283,7 +385,16 @@
    "avg": 5435.0
   }
  ],
- "like": null,
+ "like": {
+  "total25": 13431331.55,
+  "total26": 18727738.4,
+  "svc25": 6664020.2,
+  "svc26": 8640709.71,
+  "spr25": 6767311.35,
+  "spr26": 10087028.69,
+  "onetime25": 3262186.02,
+  "onetime26": 2685778.05
+ },
  "annualise": 1.2,
  "target": 0.4
 }

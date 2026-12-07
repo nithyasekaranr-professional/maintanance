@@ -2,6 +2,7 @@ import { useState, type ReactNode } from 'react'
 import { Badge, Drawer, Stat } from '../components/ui'
 import { pct, rs, rsFull } from '../lib/metrics'
 import { cost, dateText, type G, type Job } from './model'
+import { billDate, checkOf, RESULT_TEXT, RESULT_TONE, srcName } from './recon'
 
 export const days = (d: number | null) => (d === null ? 'not recorded' : `${Math.round(d)} day${Math.round(d) === 1 ? '' : 's'}`)
 export const amt = (j: Job) => (j.amount === null ? <span className="sub">{j.note ?? 'not entered'}</span> : j.amount === 0 ? <span className="sub">no charge</span> : rsFull(j.amount))
@@ -37,6 +38,7 @@ export function JobsTable({ jobs, showDate = true, max }: { jobs: Job[]; showDat
 
 export function JobDrawer({ job, onClose }: { job: Job | null; onClose: () => void }) {
   if (!job) return null
+  const chk = checkOf(job)
   return (
     <Drawer open onClose={onClose} title={`${job.machine} · ${job.motor}`} subtitle={`${job.year} · register line ${job.gate || 'no gate pass'}`}
       badges={<><Badge tone="blue">{job.fault}</Badge><Badge tone="gray">{job.type}</Badge>{job.reservice && <Badge tone="orange">re-service</Badge>}{job.status !== 'Received' && <Badge tone={job.status === 'In progress' ? 'amber' : 'red'}>{job.status.toLowerCase()}</Badge>}</>}>
@@ -51,6 +53,10 @@ export function JobDrawer({ job, onClose }: { job: Job | null; onClose: () => vo
         {job.work && <div><dt className="sub text-xs font-semibold uppercase">Work done</dt><dd>{job.work}</dd></div>}
         <div><dt className="sub text-xs font-semibold uppercase">Name plate</dt><dd>{job.plate || '-'}</dd></div>
         <div><dt className="sub text-xs font-semibold uppercase">Job card / invoice no.</dt><dd>{job.jc || '-'}</dd></div>
+        <div><dt className="sub text-xs font-semibold uppercase">Place / department</dt><dd>{job.machine} · {job.area}</dd></div>
+        {chk && <div><dt className="sub text-xs font-semibold uppercase">Payment in SAP</dt>
+          <dd><Badge tone={RESULT_TONE[chk.result]}>{RESULT_TEXT[chk.result]}</Badge>
+            {chk.bills.map(b => <div key={b.id} className="mt-1">Paid from <b>{srcName(b.src)}</b> · document {b.doc} · {billDate(b.date)} · {rsFull(b.amount)}<div className="sub text-xs">{b.desc}</div></div>)}</dd></div>}
       </dl>
     </Drawer>
   )

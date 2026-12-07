@@ -152,7 +152,7 @@ export default function Compare() {
         <YearKpi label="Total cost" a={k.total[0]} b={k.total[1]} color="var(--text)" onClick={() => openRows('total', 'Total cost', 'Total', () => true)} />
         <YearKpi label="Service" a={k.svc[0]} b={k.svc[1]} color={c.svc} delay={80} onClick={() => openRows('svc', 'Service cost', 'Total', r => r.type === 'Service')} />
         <YearKpi label="Spare" a={k.spr[0]} b={k.spr[1]} color={c.spr} delay={160} onClick={() => openRows('spr', 'Spare cost', 'Total', r => r.type === 'Spare')} />
-        <YearKpi label="One-time spend" a={k.one[0]} b={k.one[1]} color={c.series[6]} delay={240} onClick={() => openRows('one', 'One-time spend', 'Total', r => r.nature === 'One-time')} hint={<>Lines marked "Electrical One time" in the files (one-time order). Regular spend: {rs(k.reg[0])} in 2025 → {rs(k.reg[1])} in 2026.</>} />
+        <YearKpi label="One-time spend" a={k.one[0]} b={k.one[1]} color={c.series[6]} delay={240} onClick={() => openRows('one', 'One-time spend', 'Total', r => r.nature === 'One-time')} hint={<>Lines marked "{dept.name} One time" in the files (one-time order). Regular spend: {rs(k.reg[0])} in 2025 → {rs(k.reg[1])} in 2026.</>} />
       </div>
 
       <div className="grid lg:grid-cols-5 gap-4">

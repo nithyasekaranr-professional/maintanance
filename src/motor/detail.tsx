@@ -9,6 +9,7 @@ import { useShowPrev } from './prev'
 import { ALL, bandOf, dateText, group, monthlyCost, monthlyCount, quickReturns, repeatUnits, summarise, YEARS, type Job } from './model'
 import { explain, type Pick } from './explain'
 import { amt, JobsTable } from './parts'
+import { VendorRecon } from './ReconPanel'
 
 export type { Pick } from './explain'
 export { by } from './explain'
@@ -59,6 +60,8 @@ export function DetailDrawer({ pick, onClose, onPick }: { pick: Pick | null; onC
         <Stat label="Turnaround (middle)" value={S.leadMedian === null ? 'n/a' : `${Math.round(S.leadMedian)} days`} sub={`${S.leadN} with a receiving date · ${S.slow} over 30 days`} />
         <Stat label="Bearing / winding" value={`${S.bearing + S.both} / ${S.winding + S.both}`} sub={`${S.both} had both`} />
       </div>
+
+      {pick.kind === 'Vendor' && <VendorRecon vendor={pick.name} />}
 
       <Card title={<span>📝 What the data says</span>}>
         <ul className="space-y-2 text-[13px] leading-snug">{lines.map((l, i) => <li key={i} className="flex gap-2"><span>▸</span><span>{l}</span></li>)}</ul>

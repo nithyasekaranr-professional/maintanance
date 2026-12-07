@@ -29,14 +29,13 @@ describe('Electrical 2025 data ("2025 data" sheet, Jan-Dec 2025)', () => {
       expect(JSON.stringify(r)).not.toMatch(/4000(31|64)\b/)
     }
   })
-  it('2025 view: own year, 12 months, no Savings plan figures mixed in, and only Electrical has it', () => {
+  it('2025 view: own year, 12 months, no Savings plan figures mixed in', () => {
     setDept('electrical', 2025)
     expect(dept.year).toBe(2025)
     expect(dept.months.length).toBe(12)
     expect(dept.base).toBe('/electrical/2025')
     expect(sum(monthly(dept.rows, dept.months))).toBeCloseTo(t(r25), 0)
     expect(dept.plan.repeatServicing.every(x => x.times >= 2)).toBe(true)
-    expect(DEPTS.mechanical.prev).toBeUndefined()
     setDept('electrical')
     expect(dept.year).toBe(2026)
   })

@@ -13,7 +13,8 @@ export const mechanical: DeptConfig = {
   manpowerPurpose: 'Manpower and labour',
   generalMissions: ['General mechanical stock (no machine named)', 'General mechanical maintenance (machine not named)'],
   repeatExample: 'Bearing 32010 JR',
-  planSource: 'Estimates built from the 2026 Jan-Oct mechanical data; no 2025 mechanical file was given',
+  planSource: 'Estimates built from the 2026 Jan-Oct mechanical data',
+  likeNeedsOption: true, // the 2025 figures on the Savings page show only with the "2025 data" option on
   repeatServicing: {
     title: 'Same machine serviced again and again',
     source: 'From the data: distinct service documents per machine, Jan-Oct 2026 (manpower, rental, painting, WCM, civil and AMC left out)',

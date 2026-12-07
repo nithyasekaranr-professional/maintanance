@@ -1,9 +1,12 @@
 import { createContext, useContext, useMemo, useState, type ReactNode } from 'react'
 import { jobsOf, monthsOf, type Job, type Year } from './model'
 
+/** Motor service is part of the Electrical department: its pages live under the Electrical route. */
+export const MOTOR_ROOT = '/electrical/motor'
+
 interface Ctx {
   year: Year
-  /** where this year's pages live: /motor or /motor/2025 */
+  /** where this year's pages live: /electrical/motor or /electrical/motor/2025 */
   base: string
   /** every line of the year */
   all: Job[]
@@ -24,7 +27,7 @@ export function MotorProvider({ year, children }: { year: Year; children: ReactN
   const value = useMemo<Ctx>(() => {
     const all = jobsOf(year)
     return {
-      year, base: year === 2026 ? '/motor' : `/motor/${year}`, all, avail, from, to,
+      year, base: year === 2026 ? MOTOR_ROOT : `${MOTOR_ROOT}/${year}`, all, avail, from, to,
       jobs: all.filter(j => j.month >= from && j.month <= to), months: avail.filter(m => m >= from && m <= to),
       setRange: (f, t) => setR(f <= t ? [f, t] : [t, f]),
     }

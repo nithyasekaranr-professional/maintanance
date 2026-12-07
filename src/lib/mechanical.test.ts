@@ -55,6 +55,7 @@ describe('Mechanical acceptance (raw data sheet, orders 400029 + 400063)', () =>
     expect(whyMonth(rows, 4, M).peak).toBe(true)
     expect(savingHint('Bearings and Housings')?.idea).toMatch(/^Bearings/)
     expect(d.plan.ideas.length).toBe(18)
-    expect(d.plan.like).toBeNull()
+    expect(d.plan.like).not.toBeNull()        // 2025 file added: Jan-Oct 2025 vs Jan-Oct 2026
+    expect(d.likeNeedsOption).toBe(true)      // ...shown on Savings only with the "2025 data" option on
   })
 })

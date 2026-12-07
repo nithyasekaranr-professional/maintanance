@@ -1,6 +1,7 @@
 import { electrical } from './electrical'
 import { mechanical } from './mechanical'
 import raw2025 from './electrical/data2025.json'
+import rawMech2025 from './mechanical/data2025.json'
 import { groupBy, sum, type Row } from '../lib/metrics'
 import type { DeptConfig, Plan } from './types'
 
@@ -37,6 +38,26 @@ export const electrical2025: DeptConfig = {
   prev: undefined,
 }
 electrical.prev = electrical2025
+
+/**
+ * Mechanical 2025 (Jan-Dec), built by scripts/build_mechanical_2025.py from "mech 2025 data.xlsx" with the 2026 Mechanical rules.
+ * Same pages as 2026; only shown when the "2025 data" option is on. Savings stays a 2026 page.
+ */
+const rowsMech2025 = rawMech2025 as Row[]
+export const mechanical2025: DeptConfig = {
+  ...mechanical,
+  year: 2025,
+  base: '/mechanical/2025',
+  period: 'Jan - Dec 2025',
+  months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  noDates: true, // month only, no posting date
+  repeatServicing: { ...mechanical.repeatServicing,
+    source: 'From the 2025 data: distinct service documents per machine, Jan-Dec 2025 (manpower, rental, painting, WCM, civil and AMC left out)' },
+  rows: rowsMech2025,
+  plan: { ...mechanical.plan, repeatServicing: repeatServicing(rowsMech2025, mechanical.generalMissions) },
+  prev: undefined,
+}
+mechanical.prev = mechanical2025
 
 /**
  * The department being viewed. It is a live ES-module binding: pages import `dept`

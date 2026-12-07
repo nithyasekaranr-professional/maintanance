@@ -4,6 +4,7 @@ import { Card, Chart, fmtTip, axisStyle } from '../components/Chart'
 import { Badge, Kpi, Tip } from '../components/ui'
 import { pct, rs, rsFull, sum } from '../lib/metrics'
 import { dept } from '../departments'
+import { useShow2025 } from '../lib/compare'
 
 const short = (s: string) => s.split(' - ')[0]
 
@@ -29,7 +30,8 @@ export default function Savings() {
         label: { show: true, position: 'right', color: c.sub, fontSize: 11, formatter: (p: any) => `${rs(lows[order[p.dataIndex]])} - ${rs(highs[order[p.dataIndex]])}` } },
     ],
   }
-  const lk = plan.like
+  const show2025 = useShow2025()
+  const lk = plan.like && (!dept.likeNeedsOption || show2025) ? plan.like : null
   const cmp = (names: { name: string; y25: number; y26: number }[], title: string) => ({
     grid: { left: 8, right: 70, top: 22, bottom: 6, containLabel: true }, legend: { data: ['Jan-Oct 2025', 'Jan-Oct 2026'], top: 0, right: 0 },
     tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, formatter: (ps: any[]) => { const x = names[ps[0].dataIndex]; const ch = x.y25 ? (x.y26 - x.y25) / x.y25 : 0; return fmtTip([['Jan-Oct 2025', rs(x.y25)], ['Jan-Oct 2026', rs(x.y26)], ['Change', (ch >= 0 ? '+' : '') + pct(ch, 0)]], x.name) } },
@@ -38,7 +40,7 @@ export default function Savings() {
     series: [
       { name: 'Jan-Oct 2025', type: 'bar', barWidth: 8, data: names.map(n => n.y25), itemStyle: { color: c.grid === '#243052' ? '#6b7a99' : '#9aa6bd', borderRadius: [0, 4, 4, 0] } },
       { name: 'Jan-Oct 2026', type: 'bar', barWidth: 8, data: names.map(n => n.y26), itemStyle: { color: title === 'Service' ? c.svc : c.spr, borderRadius: [0, 4, 4, 0] },
-        label: { show: true, position: 'right', color: c.sub, fontSize: 10, formatter: (p: any) => { const x = names[p.dataIndex]; const ch = x.y25 ? (x.y26 - x.y25) / x.y25 : 0; return `${ch >= 0 ? '+' : ''}${Math.round(ch * 100)}%` } } },
+        label: { show: true, position: 'right', color: c.sub, fontSize: 10, formatter: (p: any) => { const x = names[p.dataIndex]; if (!x.y25) return x.y26 ? 'new' : ''; const ch = (x.y26 - x.y25) / x.y25; return `${ch >= 0 ? '+' : ''}${Math.round(ch * 100)}%` } } },
     ],
   })
 
@@ -97,7 +99,9 @@ export default function Savings() {
         <Card title="Spare by category" sub="Jan-Oct 2025 vs Jan-Oct 2026"><Chart height={plan.sprCat.length * 46 + 40} name="spare-like-for-like" option={cmp(plan.sprCat, 'Spare')} /></Card>
       </div>
       </>}
-      {!lk && <p className="sub text-xs">No earlier-year {dept.name.toLowerCase()} file was given, so there is no last-year comparison here - every number is 2026 Jan-Oct only.</p>}
+      {!lk && (plan.like
+        ? <p className="sub text-xs">Turn on <b>2025 data</b> in the header to compare with the same months of 2025.</p>
+        : <p className="sub text-xs">No earlier-year {dept.name.toLowerCase()} file was given, so there is no last-year comparison here - every number is 2026 Jan-Oct only.</p>)}
       <div><h3 className="font-extrabold text-lg">Methods other industries use</h3><p className="sub text-xs">Mapped to what this data shows</p></div>
       <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-3">
         {plan.methods.map((m, i) => (

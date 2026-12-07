@@ -21,8 +21,9 @@ export function Layout() {
   const links: string[][] = [
     ...LINKS.filter(([p]) => !(in2025 && p === '/savings')),           // savings is a 2026 plan
     ...(has2025 && show2025 ? [['/compare', '2025 vs 2026', '⇆']] : []),
+    ...(dept.key === 'electrical' ? [['/motor', 'Motor service', '⟳']] : []),  // motor service register (own pages)
   ]
-  const path = (p: string) => (p === '/compare' ? `${root}/compare` : `${dept.base}${p === '/' ? '' : p}`)
+  const path = (p: string) => (p === '/compare' ? `${root}/compare` : p === '/motor' ? '/electrical/motor' : `${dept.base}${p === '/' ? '' : p}`)
   // switch year but stay on the same page where it exists in both years
   const yearPath = (y: 2025 | 2026) => {
     const keep = /^\/(service|spare|machines|months)?$/.test(sub) ? sub : ''
@@ -74,7 +75,7 @@ export function Layout() {
       <main className="max-w-[1400px] mx-auto px-3 sm:px-6 mt-5"><Outlet /></main>
       <nav className="sm:hidden fixed bottom-0 inset-x-0 z-40 grid card !rounded-none !rounded-t-2xl p-1.5" style={{ gridTemplateColumns: `repeat(${links.length}, minmax(0, 1fr))` }}>
         {links.map(([to_, l, ic]) => (
-          <NavLink key={to_} to={path(to_)} end={to_ === '/'} className={({ isActive }) => `text-center py-2 rounded-xl text-[11px] font-bold ${isActive ? 'bg-[var(--accent)] text-white' : 'sub'}`}><div className="text-base">{ic}</div>{to_ === '/compare' ? '25 vs 26' : l}</NavLink>
+          <NavLink key={to_} to={path(to_)} end={to_ === '/'} className={({ isActive }) => `text-center py-2 rounded-xl text-[11px] font-bold ${isActive ? 'bg-[var(--accent)] text-white' : 'sub'}`}><div className="text-base">{ic}</div>{to_ === '/compare' ? '25 vs 26' : to_ === '/motor' ? 'Motors' : l}</NavLink>
         ))}
       </nav>
     </div>

@@ -7,6 +7,7 @@ import { useMotor } from '../context'
 import { group, priceGaps, quickReturns, total } from '../model'
 import { Caption } from '../parts'
 import { by, DetailDrawer, type Pick } from '../detail'
+import { ReconSummary } from '../ReconPanel'
 
 export default function Vendors() {
   const { jobs, months, year } = useMotor()
@@ -67,6 +68,7 @@ export default function Vendors() {
           </table></div>) : <p className="sub text-sm">No kind of job was done by two vendors often enough to compare.</p>}
         <Caption>{gaps.length ? `If the dearer vendors had charged the cheapest vendor's average, the bills would be about ${rs(gaps.reduce((a, g) => a + g.saving, 0))} lower. This is a guide: no two motors are exactly alike.` : 'Add more vendor quotes for the same job to make this comparison possible.'}</Caption>
       </Card>
+      <ReconSummary onPick={open} />
       <DetailDrawer pick={pick} onClose={() => setPick(null)} onPick={setPick} />
     </div>
   )
